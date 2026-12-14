@@ -238,6 +238,8 @@ export async function fetchAnalysis(address, radius) {
         await new Promise((r) => setTimeout(r, 500));
         return demoRaw(address, radius);
     }
+    // 2026-12-14 마이프차 계정 차단으로 연결을 멈춤 (Worker 를 부르지 않음)
+    return { ok: false, error: "마이프차 연결을 멈췄어요" };
     const { data } = await db.auth.getSession();
     const token = data && data.session && data.session.access_token;
     if (!token) return { ok: false, error: "로그인이 필요합니다" };
